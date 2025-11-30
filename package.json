@@ -1,0 +1,82 @@
+{
+  "name": "@zuth/auth-react",
+  "version": "1.0.0",
+  "description": "React hooks and components for Zuth Authentication - Easy integration for React applications",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "test": "jest",
+    "prepublishOnly": "npm run build && npm run type-check"
+  },
+  "keywords": [
+    "react",
+    "authentication",
+    "oauth",
+    "oidc",
+    "jwt",
+    "mfa",
+    "sso",
+    "zuth",
+    "typescript",
+    "hooks",
+    "react-router",
+    "nextjs"
+  ],
+  "author": "Xclaim Labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xclaimdev/zuth-auth-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xclaimdev/zuth-auth-react/issues"
+  },
+  "homepage": "https://github.com/xclaimdev/zuth-auth-react#readme",
+  "peerDependencies": {
+    "@zuth/auth": "^1.0.0",
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react-router-dom": {
+      "optional": true,
+      "description": "Required for ProtectedRoute component"
+    },
+    "next": {
+      "optional": true,
+      "description": "Required for Next.js integration"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@zuth/auth": "file:../zuth-ts-package",
+    "eslint": "^8.54.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "jest": "^29.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@zuth/auth": "^1.0.0"
+  }
+}
