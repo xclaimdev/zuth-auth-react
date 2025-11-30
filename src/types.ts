@@ -7,7 +7,7 @@ import { ReactNode } from 'react';
 export interface ZuthProviderConfig extends ZuthConfig {
   /** Storage key for persisting token (default: 'zuth_token') */
   tokenStorageKey?: string;
-  /** Storage type: 'localStorage' | 'sessionStorage' | 'memory' (default: 'localStorage') */
+  /** Storage type: 'localStorage' | 'sessionStorage' | 'memory' (default: 'memory' for security) */
   storageType?: 'localStorage' | 'sessionStorage' | 'memory';
   /** Auto-refresh token before expiry (default: true) */
   autoRefresh?: boolean;

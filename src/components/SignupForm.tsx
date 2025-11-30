@@ -51,8 +51,14 @@ export function SignupForm({
 
     try {
       await register({ email, password, name: name || undefined });
+      // Clear sensitive data from state immediately after use
+      setPassword('');
+      setEmail('');
+      setName('');
       onSuccess?.();
     } catch (err) {
+      // Clear password on error
+      setPassword('');
       const error = err instanceof Error ? err : new Error('Registration failed');
       onError?.(error);
     }
@@ -62,7 +68,8 @@ export function SignupForm({
     <form onSubmit={handleSubmit} className="zuth-signup-form">
       {error && (
         <div className="zuth-error" role="alert">
-          {error.message}
+          {/* Sanitize error message to prevent XSS */}
+          {error.message.replace(/<[^>]*>/g, '')}
         </div>
       )}
 

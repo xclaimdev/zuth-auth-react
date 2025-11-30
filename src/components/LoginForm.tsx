@@ -50,8 +50,12 @@ export function LoginForm({
 
     try {
       await login({ email, password });
+      // Clear password from state immediately after use
+      setPassword('');
       onSuccess?.();
     } catch (err) {
+      // Clear password on error
+      setPassword('');
       const error = err instanceof Error ? err : new Error('Login failed');
       onError?.(error);
     }
@@ -61,7 +65,8 @@ export function LoginForm({
     <form onSubmit={handleSubmit} className="zuth-login-form">
       {error && (
         <div className="zuth-error" role="alert">
-          {error.message}
+          {/* Sanitize error message to prevent XSS */}
+          {error.message.replace(/<[^>]*>/g, '')}
         </div>
       )}
 

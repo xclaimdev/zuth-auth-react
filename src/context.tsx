@@ -83,7 +83,21 @@ export function ZuthProvider({ config, children }: ZuthProviderProps) {
   // Initialize Zuth instance and storage
   useEffect(() => {
     zuthRef.current = new Zuth(config);
-    storageRef.current = getStorage(config.storageType || 'localStorage');
+    
+    // Security: Default to memory storage for better security
+    // localStorage is vulnerable to XSS attacks
+    const storageType = config.storageType || 'memory';
+    
+    if (storageType === 'localStorage' && typeof window !== 'undefined') {
+      console.warn(
+        '⚠️ Security Warning: Using localStorage for token storage. ' +
+        'localStorage is vulnerable to XSS attacks. ' +
+        'Consider using "memory" storage for better security, or implement ' +
+        'encrypted storage for sensitive applications.'
+      );
+    }
+    
+    storageRef.current = getStorage(storageType);
     
     const tokenKey = config.tokenStorageKey || 'zuth_token';
     const savedToken = storageRef.current.getItem(tokenKey);
